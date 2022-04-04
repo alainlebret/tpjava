@@ -27,24 +27,24 @@ import java.nio.file.Files;
 
 public class FileCopyAfterJava7 {
 
-    private final String _source;
-    private final String _dest;
-    private boolean _finished;
+    private final String source;
+    private final String destination;
+    private boolean finished;
 
     public FileCopyAfterJava7(String in, String out) {
-        _source = in;
-        _dest = out;
-        _finished = false;
+        source = in;
+        destination = out;
+        finished = false;
     }
 
     private void copyFileUsingJava7Files() throws IOException {
-        File source = new File(_source);
-        File dest = new File(_dest);
-        Files.copy(source.toPath(), dest.toPath());
-        _finished = true;
+        File theSource = new File(this.source);
+        File theDestination = new File(destination);
+        Files.copy(theSource.toPath(), theDestination.toPath());
+        finished = true;
     }
 
     public boolean isFinished() {
-        return _finished;
+        return finished;
     }
 }

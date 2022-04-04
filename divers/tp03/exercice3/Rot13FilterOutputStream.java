@@ -28,7 +28,7 @@ import java.io.OutputStream;
 /**
  * A class that demonstrates the using of a FilterOutputStream.
  */
-public class Rot13FilterOutputStream extends FilterOutputStream {
+public class Rot13FilterOutputStream extends FilterOutputStream implements Cypher {
 
     /**
      * Creates a new filter output stream from a given output stream.
@@ -51,7 +51,7 @@ public class Rot13FilterOutputStream extends FilterOutputStream {
      * @param character The given ASCII code of an alphabet character.
      * @return The ASCII code of the encoded character.
      */
-    private int encode(int character) {
+    public int encode(int character) {
         int alpha;
         int encoded;
 
