@@ -31,6 +31,8 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static org.junit.Assert.*;
+
 public class ObjectFileTest {
     final static Logger LOGGER = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
     MathematicalOperation om = new MathematicalOperation();
@@ -47,6 +49,7 @@ public class ObjectFileTest {
         } catch (IOException e) {
             e.printStackTrace();
             LOGGER.log(Level.INFO, "ObjectFile::openAndClose(): an exception occurred");
+            fail("openAndClose ne doit pas échouer");
         }
     }
 
@@ -60,6 +63,7 @@ public class ObjectFileTest {
             file.close();
         } catch (IOException | OperationException e) {
             e.printStackTrace();
+            fail("write ne doit pas échouer");
         }
         LOGGER.log(Level.INFO, "Objects have been written");
     }
@@ -68,13 +72,20 @@ public class ObjectFileTest {
     public void read() {
         LOGGER.log(Level.INFO, "ObjectFile::read()");
         try {
+            file.open("test.o", "W");
+            om.solve("1+2");
+            file.write(om);
+            file.close();
+
             file.open("test.o", "R");
             MathematicalOperation result;
             result = (MathematicalOperation) file.read();
             LOGGER.log(Level.INFO, "\n" + result.toString());
+            assertTrue(result.toString().contains("="));
             file.close();
-        } catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | ClassNotFoundException | OperationException e) {
             e.printStackTrace();
+            fail("read ne doit pas échouer");
         }
         LOGGER.log(Level.INFO, "Objects have been read");
     }

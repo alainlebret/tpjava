@@ -19,13 +19,13 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package tp03.exercice3.test;
+package tp03.exercice3_old.test;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import tp03.exercice3.Rot13FilterOutputStream;
+import tp03.exercice3_old.Rot13FilterOutputStream;
 
 import java.io.*;
 import java.util.logging.Level;
@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 public class Rot13FilterOutputStreamTest {
     static final Logger LOGGER = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
 
-    static final String BASENAME = "divers/tp03/exercice3/ressources";
+    static final String BASENAME = "divers/tp03/exercice3_old/ressources";
     static final String OUT_ENCODED_FILENAME = "test1.cry";
     static final String OUT_UNENCODED_FILENAME = "test1.uncry";
 

@@ -31,8 +31,12 @@ package corrige_tp09.server;
 public class Main {
     public static void main(String[] argument) {
         TcpServer server = new TcpServer(9090, 2);
-        while (true) {
-            server.listen();
-        }
+        Runtime.getRuntime().addShutdownHook(new Thread(new Runnable() {
+            @Override
+            public void run() {
+                server.shutdown();
+            }
+        }));
+        server.serveForever();
     }
 }

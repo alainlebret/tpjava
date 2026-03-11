@@ -1,7 +1,11 @@
+# In the real life, you will use Maven, Gradle or Ant ;-)
+
 JAVAC=javac
 JFLAGS=-g
 JAVADOC=javadoc
 RM=rm
+
+.PHONY: all doc clean
 
 all: Sum.class Telegram.class Truncation.class
 

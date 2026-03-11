@@ -28,16 +28,16 @@ import java.nio.channels.FileChannel;
 
 public class MemoryMappedFileInJava {
 
-    private static int count = 10485760; // 10 MB
+    private static int count = 10485760; /* 10 MB */
 
     public static void main(String[] args) throws Exception {
 
         RandomAccessFile memoryMappedFile = new RandomAccessFile("largeFile.txt", "rw");
 
-        // Mapping a file into memory
+        /* Mapping a file into memory */
         MappedByteBuffer out = memoryMappedFile.getChannel().map(FileChannel.MapMode.READ_WRITE, 0, count);
 
-        // Writing into Memory Mapped File
+        /* Writing into Memory Mapped File */
         for (int i = 0; i < count; i++) {
             out.put((byte) 'A');
         }
@@ -45,7 +45,7 @@ public class MemoryMappedFileInJava {
         System.out.println("Writing to Memory Mapped File is completed");
 
 
-        // Reading 10 char from memory file in Java
+        /* Reading 10 char from memory file in Java */
         for (int i = 0; i < 10; i++) {
             System.out.print((char) out.get(i));
         }
@@ -55,4 +55,3 @@ public class MemoryMappedFileInJava {
     }
 
 }
-

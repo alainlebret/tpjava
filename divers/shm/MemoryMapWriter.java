@@ -55,7 +55,8 @@ public class MemoryMapWriter {
         }
         long endT = System.currentTimeMillis();
         long tot = endT - startT;
-        System.out.println(String.format("No Of Message %s , Time(ms) %s ", noOfMessage, tot));
+        System.out.println(String.format("No of Message %s , Time(ms) %s ",
+                noOfMessage, tot));
     }
 
 }

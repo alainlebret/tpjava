@@ -12,16 +12,30 @@ Cours - utiliser les _threads_ en Java
 
 **Amélioration de la Calculette (9)**
 
-On se propose de reprendre la calculator précédente. Dans celle-ci, un client distant peut demander la résolution d'une opération au serveur. Nous souhaitons rajouter la gestion de plusieurs clients à la fois en modifiant la classe `Service` de manière à ce que celle-ci hérite de la classe `java.lang.Thread`. Il sera nécessaire de modifier aussi la classe `TcpServer` comme l'indique le diagramme de classes côté serveur suivant :
+On se propose de reprendre la calculette précédente. Dans celle-ci, un client distant peut demander la résolution d'une opération au serveur. Nous souhaitons rajouter la gestion de plusieurs clients à la fois en implémentant `Runnable` dans la classe `Service`, puis en confiant l'exécution des services à un `ExecutorService` côté `TcpServer`. Il sera nécessaire de modifier aussi la classe `TcpServer` comme l'indique le diagramme de classes côté serveur suivant :
 
 ![Diagramme de classes côté serveur](tp09/classes1.png)
 
 ### Conditions
-*   JDK 1.8
-*   2 machines connectées en réseau TCP/IP
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
+- JDK 1.8
+- 2 machines connectées en réseau TCP/IP
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : plusieurs clients TCP simultanés.
+- Sorties attendues : chaque client reçoit sa réponse sans bloquer les autres.
+- Cas limites : arrêt serveur, client qui coupe la connexion, surcharge de clients.
+- Comportement en cas d'erreur : service isolé par client, serveur restant stable.
+
+### Jeux de tests minimaux obligatoires
+- Deux clients concurrents envoyant chacun une opération.
+- Vérifier réception de deux réponses valides.
+- Arrêt serveur -> fermeture propre de l'écoute et du pool.
+
+### Squelette minimal officiel
+- Classes minimales fournies : `TcpServer` + `ExecutorService`, `Service` runnable.

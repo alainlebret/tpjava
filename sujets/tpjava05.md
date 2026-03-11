@@ -22,10 +22,24 @@ Utiliser les classes `Calculator`, `Operation` et `MathematicalOperation` sans l
 Facultatif : améliorer l'ergonomie de l'interface graphique.
 
 ### Conditions
-*   JDK 1.8
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
+- JDK 1.8
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : saisie utilisateur via Swing.
+- Sorties attendues : affichage du résultat et historique.
+- Cas limites : saisie invalide, fermeture fenêtre.
+- Comportement en cas d'erreur : message utilisateur, interface toujours réactive.
+
+### Jeux de tests minimaux obligatoires
+- `4/2` -> `2.0`
+- entrée invalide -> message d'erreur.
+- fermeture de la fenêtre -> arrêt propre.
+
+### Squelette minimal officiel
+- Classes minimales fournies : `SwingUI` + modèle calculatrice du TP précédent.

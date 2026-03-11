@@ -77,17 +77,13 @@ public class GenericRingBuffer<T> implements Iterable<T> {
 
     // an iterator, doesn't implement remove() since it's optional
     private class RingBufferIterator implements Iterator<T> {
-
         private int i = 0;
-
         public boolean hasNext() {
             return i < nbElements;
         }
-
         public void remove() {
             throw new UnsupportedOperationException();
         }
-
         public T next() {
             if (!hasNext()) {
                 throw new NoSuchElementException();

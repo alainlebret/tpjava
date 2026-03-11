@@ -1,35 +1,21 @@
 package test.corrige_tp07;
 
-import corrige_tp03.Calculator;
+import corrige_tp07.server.Calculator;
 import org.junit.Test;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import static org.junit.Assert.*;
 
 public class CalculatorTest {
-    private final static Logger LOGGER = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
-    final String[] correctOperations = {
-            "1+2",
-            "2-3",
-            "3*4",
-            "4/5",
-            "5+6",
-            "6-7",
-            "7*8",
-            "8/9",
-            "9+10",
-            "10-11",
-            "11*12",
-            "12/13"
-    };
-    Calculator calc = new Calculator(5);
-
     @Test
-    public void calculate() {
-        LOGGER.log(Level.INFO, "Calculator::solve()");
-        for (String op : correctOperations) {
-            calc.solve(op);
-            LOGGER.log(Level.INFO, "\n" + calc.toString());
-        }
+    public void keepsOnlyLastOperationsInCircularBuffer() {
+        Calculator calc = new Calculator(3);
+        calc.solve("1+1");
+        calc.solve("2+2");
+        calc.solve("3+3");
+        calc.solve("4+4");
+
+        String content = calc.toString();
+        assertTrue(content.contains("4+4 = 8.0"));
+        assertFalse(content.contains("1+1 = 2.0"));
     }
 }

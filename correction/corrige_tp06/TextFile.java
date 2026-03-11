@@ -23,6 +23,10 @@
 package corrige_tp06;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.List;
 
 
 /**
@@ -56,14 +60,12 @@ public class TextFile {
      */
     public void open(String filename, String mode) throws IOException {
         mode_ = (mode.toUpperCase()).charAt(0);
-        File f = new File(filename);
-
         if (mode_ == 'R' || mode_ == 'L') {
-            fR_ = new BufferedReader(new FileReader(f));
+            fR_ = new BufferedReader(new InputStreamReader(new FileInputStream(filename), StandardCharsets.UTF_8));
+        } else if (mode_ == 'W' || mode_ == 'E') {
+            fW_ = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(filename), StandardCharsets.UTF_8));
         } else {
-            if (mode_ == 'W' || mode_ == 'E') {
-                fW_ = new BufferedWriter(new FileWriter(f));
-            }
+            throw new IOException("Mode d'ouverture invalide: " + mode);
         }
     }
 
@@ -74,9 +76,11 @@ public class TextFile {
      */
     public void close() throws IOException {
         if (mode_ == 'R' || mode_ == 'L') {
-            fR_.close();
-        } else {
-            if (mode_ == 'W' || mode_ == 'E') {
+            if (fR_ != null) {
+                fR_.close();
+            }
+        } else if (mode_ == 'W' || mode_ == 'E') {
+            if (fW_ != null) {
                 fW_.close();
             }
         }
@@ -104,5 +108,19 @@ public class TextFile {
             fW_.newLine();
             fW_.flush();
         }
+    }
+
+    /**
+     * Writes all lines in one call using try-with-resources.
+     *
+     * @param filename destination file.
+     * @param lines    lines to write.
+     * @throws IOException if writing fails.
+     */
+    public void writeAllLines(String filename, List<String> lines) throws IOException {
+        if (lines == null) {
+            return;
+        }
+        Files.write(Paths.get(filename), lines, StandardCharsets.UTF_8);
     }
 }

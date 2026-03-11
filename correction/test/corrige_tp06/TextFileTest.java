@@ -25,9 +25,12 @@ package test.corrige_tp06;
 import corrige_tp06.TextFile;
 import org.junit.Test;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import static org.junit.Assert.*;
 
 /**
  * A simple test of the {@code TextFile} class
@@ -56,6 +59,7 @@ public class TextFileTest {
         } catch (IOException e) {
             e.printStackTrace();
             LOGGER.log(Level.INFO, "TextFile::openAndClose(): an exception occurred");
+            fail("openAndClose ne doit pas échouer");
         }
     }
 
@@ -68,15 +72,21 @@ public class TextFileTest {
             file.close();
         } catch (IOException e) {
             e.printStackTrace();
+            fail("write ne doit pas échouer");
         }
         LOGGER.log(Level.INFO, "Text has been written");
+        assertTrue(new File("ressources/test.txt").exists());
     }
 
     @Test
     public void read() {
         LOGGER.log(Level.INFO, "TextFile::read()");
         try {
-            file.open("test.txt", "R");
+            file.open("ressources/test.txt", "W");
+            file.write(LOREM_IPSUM);
+            file.close();
+
+            file.open("ressources/test.txt", "R");
             StringBuilder result = new StringBuilder();
             String temp;
             while ((temp = file.read()) != null) {
@@ -84,10 +94,17 @@ public class TextFileTest {
             }
             file.close();
             LOGGER.log(Level.INFO, "\n" + result);
+            assertTrue(result.toString().contains("Lorem ipsum"));
         } catch (IOException e) {
             e.printStackTrace();
+            fail("read ne doit pas échouer");
         }
         LOGGER.log(Level.INFO, "Text has been read");
+    }
+
+    @Test(expected = IOException.class)
+    public void readMissingFile() throws IOException {
+        file.open("ressources/fichier-inexistant.txt", "R");
     }
 
 }

@@ -30,6 +30,8 @@ import java.util.logging.Logger;
 
 /**
  * A single-client TCP server.
+ * <p>
+ * This server intentionally accepts only one client for TP8.
  *
  * @author Alain Lebret
  * @version 1.0
@@ -81,6 +83,8 @@ class TcpServer {
             serve();
         } catch (IOException exc) {
             LOGGER.log(Level.WARNING, "TcpServer:provideService() - Problème de connexion");
+        } finally {
+            closeReceptionist();
         }
     }
 
@@ -98,5 +102,15 @@ class TcpServer {
         LOGGER.log(Level.INFO, "TcpServer - Attente d'un client...");
         socket_ = receptionist_.accept();
         LOGGER.log(Level.INFO, "TcpServer - Client connecté");
+    }
+
+    private void closeReceptionist() {
+        if (receptionist_ != null && !receptionist_.isClosed()) {
+            try {
+                receptionist_.close();
+            } catch (IOException e) {
+                LOGGER.log(Level.WARNING, "TcpServer - Erreur de fermeture de la socket serveur");
+            }
+        }
     }
 }

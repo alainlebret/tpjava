@@ -31,7 +31,7 @@ import java.util.Scanner;
  * , and where {@code operator} takes its value in { {@code '+'}, {@code '-'},
  * {@code '*'}, {@code '/'} }. The number of whitespaces around the operator
  * has no incidence on the calculation. The string "fin" (it means "end" in
- * french) allows to exit from the calculator.
+ * French) allows to exit from the calculator.
  *
  * @author Alain Lebret
  * @version 1.2
@@ -61,8 +61,12 @@ public class Main {
             if (operation.equals("fin")) {
                 System.exit(0);
             }
-            calculator.solve(operation);
-            System.out.println(calculator);
+            try {
+                calculator.solve(operation);
+                System.out.println(calculator);
+            } catch (CalculatorException e) {
+                System.out.println("Erreur utilisateur: " + e.getMessage());
+            }
         }
     }
 }

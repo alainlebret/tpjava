@@ -33,10 +33,26 @@ On réalisera une classe `Calculator` comme l'indique le diagramme de classes su
 ![Diagramme de classes](tp01/classes.png)
 
 ### Conditions
-*   JDK 1.8
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   La documentation des classes [String](https://docs.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) et [Scanner](https://docs.oracle.com/javase/1.5.0/docs/api/java/util/Scanner.html)
+- JDK 1.8
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- La documentation des classes [String](https://docs.oracle.com/javase/1.5.0/docs/api/java/lang/String.html) et [Scanner](https://docs.oracle.com/javase/1.5.0/docs/api/java/util/Scanner.html)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : chaîne `operande1 operateur operande2` avec `+ - * /`, espaces optionnels, nombres décimaux/scientifiques.
+- Sorties attendues : résultat numérique ou message d'erreur explicite.
+- Cas limites : entrée vide, format invalide, opérateur inconnu, division par zéro.
+- Comportement en cas d'erreur : ne pas planter, afficher un message utilisateur clair.
+
+### Jeux de tests minimaux obligatoires
+- `1+2` -> `3.0`
+- ` 3.5 * 2 ` -> `7.0`
+- `5/0` -> erreur "division par zéro"
+- `bonjour` -> erreur de parsing
+
+### Squelette minimal officiel
+- Classes minimales fournies : `Main`, `Calculator` (parse + solve + affichage d'erreur).
+- L'étudiant peut repartir de ce squelette même si le TP précédent est incomplet.

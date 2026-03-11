@@ -33,10 +33,24 @@ On se propose de reprendre la calculette du TP précédent. On souhaite que cett
 ![Diagramme de classes](tp06/classes.png)
 
 ### Conditions
-*   JDK 1.8
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
+- JDK 1.8
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : nom de fichier + mode d'accès, opérations de lecture/écriture.
+- Sorties attendues : contenu persistant cohérent (texte/objet/binaire).
+- Cas limites : fichier absent, mode invalide, erreur d'E/S.
+- Comportement en cas d'erreur : exceptions gérées sans arrêt brutal.
+
+### Jeux de tests minimaux obligatoires
+- Écrire/lire un fichier texte et comparer le contenu.
+- Sérialiser/désérialiser un objet `MathematicalOperation`.
+- Ouvrir un fichier inexistant en lecture -> exception attendue.
+
+### Squelette minimal officiel
+- Classes minimales fournies : `TextFile`, `ObjectFile`, `BackupCalculator`.

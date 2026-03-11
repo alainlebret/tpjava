@@ -21,40 +21,54 @@
  */
 package tp02.exo1;
 
+import java.util.Objects;
+
 /**
- * A class that defines a book object that is also a document. The <code>equals</code>
- * method has not been override here.
+ * A class that defines a book object that is also a document.
  *
  * @author Alain Lebret
  * @version 0.2.0
  */
 public class Book extends Document {
     /**
-     * The author of the book
+     * The author of the book.
      */
     private final String author;
 
     /**
-     * Creates a new book with the given number, title and author
-     * name.
-     *
-     * @param number The number of the document (should be strictly positive).
-     * @param title  The title of the document.
-     * @param author The author of the document.
+     * The number of pages of the book.
      */
-    public Book(int number, String title, String author) {
+    private final int numberOfPages;
+
+    /**
+     * Creates a new book with the given number, title, author and number of
+     * pages.
+     *
+     * @param number The number of the book (should be strictly positive).
+     * @param title  The title of the book.
+     * @param author The author of the book.
+     * @param numberOfPages The number of pages of the book.
+     */
+    public Book(int number, String title, String author, int numberOfPages) {
         super(number, title);
         this.author = author;
+        if (numberOfPages <= 0) {
+            throw new IllegalArgumentException("Number of pages must be " +
+                    "strictly positive");
+        }
+        this.numberOfPages = numberOfPages;
     }
 
     /**
-     * Creates a new book with the same number, title and author than a given one.
+     * Creates a new book with the same number, title, author and number
+     * of pages than the given one.
      *
      * @param book A book to copy from.
      */
     public Book(Book book) {
         super(book.getNumber(), book.getTitle());
         author = book.author;
+        numberOfPages = book.numberOfPages;
     }
 
     /**
@@ -64,6 +78,15 @@ public class Book extends Document {
      */
     public String getAuthor() {
         return author;
+    }
+
+    /**
+     * Returns the number of pages of the book.
+     *
+     * @return The number of pages of the book.
+     */
+    public int getNumberOfPages() {
+        return numberOfPages;
     }
 
     /**
@@ -84,7 +107,7 @@ public class Book extends Document {
             return false;
         }
         Book d = (Book) o;
-        return author.equals(d.author);
+        return super.equals(o) && Objects.equals(author, ((Book) o).author);
     }
 
     @Override
@@ -95,15 +118,17 @@ public class Book extends Document {
     }
 
     /**
-     * Returns the string representation of this document.
-     * The string has the following format: [XXXXXX]|author. "title",
-     * where XXXXXX is the number of the document. Each of the
-     * capital letters represents a single decimal digit.
-     * If the number of this document is too small to fill up
-     * its field, the field is padded with leading zeros.
+     * Returns the string representation of this book. The returned
+     * string has the following format:
+     * {@code [XXXXXX]|author. "title". number of pages.}, where {@code XXXXXX}
+     * is the number of the document.
+     * Each of the capital letters represents a single decimal digit.
+     * If the number of this document is too small to fill up its field, the
+     * field is padded with leading zeros.
      */
     @Override
     public String toString() {
-        return String.format("[%06d]|%s. \"%s\"", getNumber(), getAuthor(), getTitle());
+        return String.format("[%06d]|%s. \"%s\". %d pages", getNumber(),
+                getAuthor(), getTitle(), getNumberOfPages());
     }
 }

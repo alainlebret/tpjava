@@ -30,17 +30,21 @@ public class SortableInteger implements Sortable, Comparable<SortableInteger> {
 
     @Override
     public boolean egal(Object o) {
-        if (o == this) {
+        if (o == this)
             return true;
-        }
-        if (!(o instanceof SortableInteger anInteger)) {
+        if (null == o)
+            return false;
+        if (!(o instanceof SortableInteger)) {
             return false;
         }
-        return value.equals(anInteger.value);
+        return value.equals(((SortableInteger)o).value);
     }
 
     @Override
     public int compareTo(SortableInteger o) {
+        if (this.egal(o)) {
+            return 0;
+        }
         return value.compareTo(o.value);
     }
 

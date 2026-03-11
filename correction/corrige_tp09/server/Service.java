@@ -36,41 +36,36 @@ import java.util.logging.Level;
  * @author Alain Lebret
  * @version 1.1
  */
-class Service extends Thread {
+class Service implements Runnable {
     /**
      * The flag to indicate the end of the service.
      */
-    private boolean serviceIsFinished_;
+    private boolean serviceIsFinished_ = false;
 
     /**
      * The number of the service.
      */
-    protected int number_;
-
-    /**
-     * The associated server.
-     */
-    TcpServer server_;
+    private final int number_;
 
     /**
      * The communication socket.
      */
-    Socket socket_;
+    private final Socket socket_;
 
     /**
      * The input stream to get requests.
      */
-    ObjectInputStream input_ = null;
+    private ObjectInputStream input_ = null;
 
     /**
      * The output stream to send results.
      */
-    ObjectOutputStream output_ = null;
+    private ObjectOutputStream output_ = null;
 
     /**
      * The calculator.
      */
-    BackupCalculator calculator_;
+    private final BackupCalculator calculator_;
 
     /**
      * Creates a new service associated to the given server and with the given
@@ -80,23 +75,10 @@ class Service extends Thread {
      * @param socket The communication socket.
      * @param number The number to give to the service.
      */
-    Service(TcpServer server, Socket socket, int number) {
-        server_ = server;
+    Service(Socket socket, int number) {
         socket_ = socket;
         number_ = number;
         calculator_ = new BackupCalculator(5);
-
-        try {
-            input_ = new ObjectInputStream(socket_.getInputStream());
-            output_ = new ObjectOutputStream(socket_.getOutputStream());
-        } catch (IOException exc) {
-            TcpServer.LOGGER.log(Level.SEVERE, "Service:constructeur() - Ouverture des flots de communication impossible");
-            try {
-                socket_.close();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
     }
 
     /**
@@ -108,6 +90,7 @@ class Service extends Thread {
             String operation = (String) input_.readObject();
             if (operation.equals("fin")) {
                 serviceIsFinished_ = true;
+                return;
             }
 
             TcpServer.LOGGER.log(Level.INFO, "Service - Le calcul a effectuer est : " + operation);
@@ -124,29 +107,39 @@ class Service extends Thread {
             serviceIsFinished_ = true;
         } catch (ClassNotFoundException e) {
             TcpServer.LOGGER.log(Level.WARNING, "ClientTCP:requeter() - Opération non reconnue");
+            serviceIsFinished_ = true;
         }
     }
 
     /**
      * Terminates the service and closes the socket and both streams.
      */
-    public void terminate() {
-        try {
-            socket_.close();
-            input_.close();
-            output_.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        TcpServer.LOGGER.log(Level.INFO, "Service - Fin");
-    }
-
     @Override
     public void run() {
-        while (!serviceIsFinished_) {
-            this.provideService();
+        try {
+            input_ = new ObjectInputStream(socket_.getInputStream());
+            output_ = new ObjectOutputStream(socket_.getOutputStream());
+            while (!serviceIsFinished_) {
+                provideService();
+            }
+        } catch (IOException exc) {
+            TcpServer.LOGGER.log(Level.WARNING, "Service:run() - Ouverture des flots impossible");
+        } finally {
+            try {
+                if (input_ != null) {
+                    input_.close();
+                }
+                if (output_ != null) {
+                    output_.close();
+                }
+                if (!socket_.isClosed()) {
+                    socket_.close();
+                }
+            } catch (IOException e) {
+                TcpServer.LOGGER.log(Level.WARNING, "Service - Erreur lors de la fermeture");
+            }
+            TcpServer.LOGGER.log(Level.INFO, "Service - Fin");
         }
-        this.terminate();
     }
 
 }

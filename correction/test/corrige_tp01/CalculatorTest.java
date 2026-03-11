@@ -3,69 +3,32 @@ package test.corrige_tp01;
 import corrige_tp01.Calculator;
 import org.junit.Test;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import static org.junit.Assert.*;
 
 public class CalculatorTest {
-
-    final static Logger LOGGER = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
-    final Calculator calc = new Calculator();
-    final String[] correctOperations = {
-            "1+2",
-            "2-3",
-            "3*4",
-            "4/5",
-            "1 + 2",
-            "2 - 3",
-            "3 * 4",
-            "4 / 5",
-            "1.1+2.2",
-            "2.2-3.3",
-            "3.3*4.4",
-            "4.4/5.5",
-            "1.1 + 2.2",
-            "2.2 - 3.3",
-            "3.3 * 4.4",
-            "4.4 / 5.5",
-            "-1.1 + -2.2",
-            "-1.1 - -2.2",
-            "-1.1 * -2.2",
-            "-1.1 / -2.2",
-            "1.0e+10+2.0e+2",
-            "2.2e-2-3.3e-3",
-            "3.3e+2*4.4e+2",
-            "4.44e-10/5.55e-10",
-            "-2.0e+3+ -2.0e+2"
-    };
-    String[] incorrectOperations = {
-            "taratata+23g",
-            "23a - taratata",
-            "Il était une bergère et rond et rond...",
-            "~!@#$%^&*()-_+=\\|}{][\"';:/?.,><"
-    };
-
-    /**
-     * Method: split(String operation)
-     */
     @Test
-    public void testSplit() throws Exception {
-        LOGGER.log(Level.INFO, "Décomposition de l'opération");
-        for (String op : correctOperations) {
-            calc.split(op);
-            LOGGER.log(Level.INFO, calc.toString());
-        }
+    public void solveValidOperationWithSpaces() {
+        Calculator calc = new Calculator();
+        calc.solve(" 1.5   +   2.5 ");
+        assertFalse(calc.hasError());
+        assertEquals(4.0, calc.getResult(), 1e-9);
     }
 
-    /**
-     * Method: solve(String operation)
-     */
     @Test
-    public void testCalculate() throws Exception {
-        LOGGER.log(Level.INFO, "Calculator::calculate()");
-        for (String op : correctOperations) {
-            calc.solve(op);
-            LOGGER.log(Level.INFO, calc.toString());
-        }
+    public void solveInvalidOperationSetsError() {
+        Calculator calc = new Calculator();
+        calc.solve("bonjour");
+        assertTrue(calc.hasError());
+        assertTrue(calc.getErrorMessage().length() > 0);
+        assertTrue(Double.isNaN(calc.getResult()));
     }
 
-} 
+    @Test
+    public void solveDivisionByZeroSetsError() {
+        Calculator calc = new Calculator();
+        calc.solve("5/0");
+        assertTrue(calc.hasError());
+        assertEquals("Division par zéro impossible.", calc.getErrorMessage());
+        assertTrue(Double.isNaN(calc.getResult()));
+    }
+}

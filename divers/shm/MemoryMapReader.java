@@ -43,14 +43,13 @@ public class MemoryMapReader {
         long startTime = System.currentTimeMillis();
         long lastValue = -1;
 
-        for (; ; ) {
+        for (;;) {
 
             while (mem.hasRemaining()) {
                 lastValue = mem.getLong();
                 currentPos += 8;
             }
             if (currentPos < oldSize) {
-
                 xx = xx + mem.position();
                 mem = fc.map(FileChannel.MapMode.READ_ONLY, xx, bufferSize);
             } else {
@@ -70,9 +69,6 @@ public class MemoryMapReader {
                 }
             }
 
-
         }
-
     }
-
 }

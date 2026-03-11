@@ -61,6 +61,15 @@ public class Calculator {
      * The result of the calculation.
      */
     private double result_;
+    /**
+     * True when last parsing/calculation failed.
+     */
+    private boolean hasError_;
+
+    /**
+     * A user-friendly message describing the last error.
+     */
+    private String errorMessage_;
 
     /**
      * Creates a new calculator. Both operands as the result are set to 0.
@@ -69,6 +78,8 @@ public class Calculator {
     public Calculator() {
         operand1_ = operand2_ = result_ = 0.0;
         operator_ = '+';
+        hasError_ = false;
+        errorMessage_ = "";
     }
 
     /**
@@ -80,26 +91,37 @@ public class Calculator {
      * @see Matcher
      */
     public void split(String operation) {
-        // See: https://www.freeformatter.com/java-regex-tester.html#ad-output
-        String operandPattern = "[-+]?[0-9]*\\.?[0-9]+([eE][-+]?[0-9]+)?";
-        String operatorPattern = "[+*/-]";
+        hasError_ = false;
+        errorMessage_ = "";
 
-        operation.replaceAll(" ", "");
-        Pattern pattern = Pattern.compile(operandPattern);
-        Matcher matcher = pattern.matcher(operation);
-
-        if (!matcher.find()) {
+        if (operation == null) {
+            hasError_ = true;
+            errorMessage_ = "Opération invalide: valeur nulle.";
             return;
         }
 
-        String firstOperand = matcher.group().trim();
-        operand1_ = Double.parseDouble(firstOperand);
+        // See: https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html
+        String numberPattern = "[-+]?(?:[0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?)";
+        String fullPattern = "^(" + numberPattern + ")([+*/-])(" + numberPattern + ")$";
 
-        String operatorAndSecondOperand = operation.substring(firstOperand.length());
-        operator_ = operatorAndSecondOperand.trim().charAt(0);
+        operation = operation.replaceAll("\\s+", "");
+        Pattern pattern = Pattern.compile(fullPattern);
+        Matcher matcher = pattern.matcher(operation);
 
-        String secondOperand = operatorAndSecondOperand.replaceFirst(operatorPattern, "");
-        operand2_ = Double.parseDouble(secondOperand);
+        if (!matcher.matches()) {
+            hasError_ = true;
+            errorMessage_ = "Format invalide: attendu operande1 <operateur> operande2.";
+            return;
+        }
+
+        try {
+            operand1_ = Double.parseDouble(matcher.group(1));
+            operator_ = matcher.group(2).charAt(0);
+            operand2_ = Double.parseDouble(matcher.group(3));
+        } catch (NumberFormatException e) {
+            hasError_ = true;
+            errorMessage_ = "Impossible d'analyser les opérandes.";
+        }
     }
 
     /**
@@ -108,8 +130,11 @@ public class Calculator {
      * @param operation A string that represents the operation to solve.
      */
     public void solve(String operation) {
-
         split(operation);
+        if (hasError_) {
+            result_ = Double.NaN;
+            return;
+        }
 
         switch (operator_) {
             case '+':
@@ -119,6 +144,12 @@ public class Calculator {
                 result_ = operand1_ - operand2_;
                 break;
             case '/':
+                if (operand2_ == 0.0) {
+                    result_ = Double.NaN;
+                    hasError_ = true;
+                    errorMessage_ = "Division par zéro impossible.";
+                    break;
+                }
                 result_ = operand1_ / operand2_;
                 break;
             case '*':
@@ -126,6 +157,8 @@ public class Calculator {
                 break;
             default:
                 result_ = Double.NaN;
+                hasError_ = true;
+                errorMessage_ = "Opérateur non reconnu.";
         }
     }
 
@@ -139,6 +172,24 @@ public class Calculator {
     }
 
     /**
+     * Returns true when the last operation failed.
+     *
+     * @return True if last operation has an error.
+     */
+    public boolean hasError() {
+        return hasError_;
+    }
+
+    /**
+     * Returns the message associated to the last error.
+     *
+     * @return The last error message.
+     */
+    public String getErrorMessage() {
+        return errorMessage_;
+    }
+
+    /**
      * Returns a string that represents the operation and its result. It
      * respects the following format: <br>
      * {@code operand1 operator operand2 = result}
@@ -147,6 +198,9 @@ public class Calculator {
      */
     @Override
     public String toString() {
+        if (hasError_) {
+            return String.format("\nErreur: %s\n", errorMessage_);
+        }
         return String.format("\n%s %s %s =  %s\n", operand1_, operator_, operand2_, result_);
     }
 }

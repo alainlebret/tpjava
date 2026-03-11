@@ -26,7 +26,7 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.SocketException;
-import java.util.StringTokenizer;
+import java.nio.charset.StandardCharsets;
 
 /**
  * A class to receive UDP datagrams. The received datagram must end with an
@@ -44,6 +44,7 @@ import java.util.StringTokenizer;
  * @version 1.0
  */
 class UdpReceiver {
+    private static final int MAX_MESSAGE_SIZE = 512;
     /**
      * The port used to send datagrams.
      */
@@ -64,32 +65,24 @@ class UdpReceiver {
      * @return The received packet
      */
     public String receive() {
-        byte[] bytes = new byte[1000]; // The byte array used to store the packet
-        String message; // The received message
-        DatagramSocket socket; // The communication socket
-        DatagramPacket reception; // The received datagram packet
-
-        /*
-         * Receives the packet.
-         */
-        try {
-            socket = new DatagramSocket(port_); // Opens the socket
-            reception = new DatagramPacket(bytes, bytes.length); // Creates a packet to receive the message
-            socket.receive(reception); // Waits for a packet
-            socket.close(); // Closes the socket
+        byte[] bytes = new byte[MAX_MESSAGE_SIZE];
+        DatagramPacket reception = new DatagramPacket(bytes, bytes.length);
+        try (DatagramSocket socket = new DatagramSocket(port_)) {
+            socket.receive(reception);
         } catch (SocketException e) {
             System.err.println("UdpReceiver:receive() - Erreur lors de la création de la socket");
+            return "";
         } catch (IOException e) {
             System.err.println("UdpReceiver:receive() - Erreur lors de la réception sur la socket");
+            return "";
         }
 
-        /*
-         * Extracts the ending character.
-         */
-        String trame = new String(bytes);
-        StringTokenizer t = new StringTokenizer(trame, "@");
-        message = t.nextToken();
-
-        return message;
+        String frame = new String(reception.getData(), 0, reception.getLength(), StandardCharsets.UTF_8);
+        int end = frame.indexOf('@');
+        if (end < 0) {
+            System.err.println("UdpReceiver:receive() - Fin de trame manquante");
+            return "";
+        }
+        return frame.substring(0, end);
     }
 }

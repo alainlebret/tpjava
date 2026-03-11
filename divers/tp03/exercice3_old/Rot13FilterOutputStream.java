@@ -19,7 +19,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package tp03.exercice3;
+package tp03.exercice3_old;
 
 import java.io.FilterOutputStream;
 import java.io.IOException;
@@ -28,7 +28,7 @@ import java.io.OutputStream;
 /**
  * A class that demonstrates the using of a FilterOutputStream.
  */
-public class Rot13FilterOutputStream extends FilterOutputStream implements Cypher {
+public class Rot13FilterOutputStream extends FilterOutputStream {
 
     /**
      * Creates a new filter output stream from a given output stream.

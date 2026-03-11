@@ -39,28 +39,28 @@ class DynamicSortingArrayTest {
     @Test
     void elements() {
         for (int i = 0; i < someSimpleSort.getCapacity(); i++) {
-            LOGGER.log(Level.INFO, "" + someSimpleSort.elements());
-            LOGGER.log(Level.INFO, "Before inserting >> " + someSimpleSort.toString());
+            LOGGER.log(Level.INFO, "{0}", someSimpleSort.elements());
+            LOGGER.log(Level.INFO, "Before inserting >> {0}", someSimpleSort);
             someSimpleSort.insert(randomValues[i]);
-            LOGGER.log(Level.INFO, "" + someSimpleSort.elements());
-            LOGGER.log(Level.INFO, "After inserting >> " + someSimpleSort.toString());
+            LOGGER.log(Level.INFO, "{0}", someSimpleSort.elements());
+            LOGGER.log(Level.INFO, "After inserting >> {0}", someSimpleSort);
         }
     }
 
     @Test
     void insert() {
-        LOGGER.log(Level.INFO, someSimpleSort.toString());
+        LOGGER.log(Level.INFO, "{0}", someSimpleSort);
         for (int i = 0; i < NUMBER_OF_INTEGERS; i++) {
             randomValues[i] = ThreadLocalRandom.current().nextInt(MIN, MAX + 1);
             someSimpleSort.insert(randomValues[i]);
         }
-        LOGGER.log(Level.INFO, someSimpleSort.toString());
-        for (int i = 0; i < DEFAULT_INCREMENT; i++) {
+        LOGGER.log(Level.INFO, "{0}", someSimpleSort);
+        for (int i = NUMBER_OF_INTEGERS - 1; i < DEFAULT_INCREMENT; i++) {
             moreRandomValues[i] = ThreadLocalRandom.current().nextInt(MIN,
                     MAX + 1);
             someSimpleSort.insert(randomValues[i]);
         }
-        LOGGER.log(Level.INFO, someSimpleSort.toString());
+        LOGGER.log(Level.INFO, "{0}", someSimpleSort);
     }
 
     @Test

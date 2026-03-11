@@ -23,6 +23,7 @@
 package corrige_tp07.client;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.net.*;
 
 /**
@@ -43,6 +44,7 @@ import java.net.*;
  * @version 1.0
  */
 class UdpSender {
+    private static final int MAX_MESSAGE_SIZE = 512;
     /**
      * The port used to send datagrams.
      */
@@ -64,29 +66,32 @@ class UdpSender {
      * @param message  The string to send.
      */
     public void send(String hostname, String message) {
-        String s = message + "@"; // The string to send has an "ending" character
-        int length = s.length();
-        byte[] bytes; // The byte array that will be inserted in the packet
+        if (hostname == null || hostname.trim().isEmpty()) {
+            System.err.println("UdpSender:send() - Destinataire inconnu");
+            return;
+        }
+        if (message == null) {
+            System.err.println("UdpSender:send() - Message nul");
+            return;
+        }
+        String payload = message + "@";
+        byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length > MAX_MESSAGE_SIZE) {
+            System.err.println("UdpSender:send() - Message trop long (" + bytes.length + " octets)");
+            return;
+        }
 
-        InetAddress address = null; // Address of the destination host
-        DatagramSocket socket; // Communication socket
-
-
+        InetAddress address; // Address of the destination host
         try {
-            // Search for the destination hostname
             address = InetAddress.getByName(hostname);
         } catch (UnknownHostException exc) {
             System.err.println("UdpSender:send() - Destinataire inconnu");
+            return;
         }
 
-        bytes = s.getBytes(); // Creates the packet to send
-
-        try {
-            DatagramPacket envoi = new DatagramPacket(bytes, length, address, port_);
-
-            socket = new DatagramSocket(); // Opens the communication socket to send to
+        DatagramPacket envoi = new DatagramPacket(bytes, bytes.length, address, port_);
+        try (DatagramSocket socket = new DatagramSocket()) {
             socket.send(envoi); // Sends the packet
-            socket.close(); // Closes the communication socket
         } catch (SocketException e) {
             System.err.println("UdpSender:send() - Erreur lors de la création de la socket");
         } catch (IOException e) {

@@ -23,6 +23,8 @@
 package corrige_tp06;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A class to manage object files (serialization/deserialization).
@@ -60,10 +62,10 @@ public class ObjectFile {
 
         if (mode_ == 'R' || mode_ == 'L') {
             fRo_ = new ObjectInputStream(new FileInputStream(filename));
+        } else if (mode_ == 'W' || mode_ == 'E') {
+            fWo_ = new ObjectOutputStream(new FileOutputStream(filename));
         } else {
-            if (mode_ == 'W' || mode_ == 'E') {
-                fWo_ = new ObjectOutputStream(new FileOutputStream(filename));
-            }
+            throw new IOException("Mode d'ouverture invalide: " + mode);
         }
     }
 
@@ -74,9 +76,11 @@ public class ObjectFile {
      */
     public void close() throws IOException {
         if (mode_ == 'R' || mode_ == 'L') {
-            fRo_.close();
-        } else {
-            if (mode_ == 'W' || mode_ == 'E') {
+            if (fRo_ != null) {
+                fRo_.close();
+            }
+        } else if (mode_ == 'W' || mode_ == 'E') {
+            if (fWo_ != null) {
                 fWo_.close();
             }
         }
@@ -103,5 +107,45 @@ public class ObjectFile {
         if (anObject != null) {
             fWo_.writeObject(anObject);
         }
+    }
+
+    /**
+     * Writes all objects in one pass using try-with-resources.
+     *
+     * @param filename destination file.
+     * @param objects  objects to serialize.
+     * @throws IOException if writing fails.
+     */
+    public void writeAll(String filename, List<?> objects) throws IOException {
+        if (objects == null) {
+            return;
+        }
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(filename))) {
+            for (Object object : objects) {
+                out.writeObject(object);
+            }
+        }
+    }
+
+    /**
+     * Reads all serialized objects until EOF.
+     *
+     * @param filename source file.
+     * @return list of deserialized objects.
+     * @throws IOException if reading fails.
+     * @throws ClassNotFoundException if an object type is unknown.
+     */
+    public List<Object> readAll(String filename) throws IOException, ClassNotFoundException {
+        List<Object> result = new ArrayList<Object>();
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(filename))) {
+            while (true) {
+                try {
+                    result.add(in.readObject());
+                } catch (EOFException e) {
+                    break;
+                }
+            }
+        }
+        return result;
     }
 }

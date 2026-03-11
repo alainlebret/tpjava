@@ -59,7 +59,8 @@ public class WordOccurrencesTest {
     @ValueSource(strings = {"test1.txt", "test2.txt"})
     @Tag("development")
     public void firstTestOfGetWordsAndOccurrences(String filename) {
-        LOGGER.log(Level.INFO, "WordOccurrences::getWordsAndOccurrences(): " + filename);
+        LOGGER.log(Level.INFO, "WordOccurrences::getWordsAndOccurrences(): " +
+                "{0}", filename);
         HashMap<String, Integer> keysAndValues;
         if (fileNames[0].equals(filename)) {
             keysAndValues = occ1.getWordsAndOccurrences();

@@ -78,7 +78,7 @@ class SumTest {
     }
 
     /*
-     * Shows how to test the main function n times by redirecting the
+     * Show how to test the main function n times by redirecting the
      * default System.out.
      */
 

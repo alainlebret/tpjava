@@ -21,7 +21,11 @@
  */
 package tp02.exo1.test;
 
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import tp02.exo1.Document;
 
 import java.util.ArrayList;
@@ -73,12 +77,27 @@ class DocumentTest {
 
     @Test
     @Tag("development")
-    void testCopyConstructorWithNullDocument() {
+    void testCopyConstructorWithNullDocumentUsingLambda() {
         LOGGER.log(Level.INFO, "Document::Document(Document d): testing with null document");
         Document d = null;
         assertThrows(NullPointerException.class, () -> {
             Document copy = new Document(d);
         });
+        LOGGER.log(Level.INFO, "The NullPointerException has been thrown");
+    }
+
+    @Test
+    @Tag("development")
+    void testCopyConstructorWithNullDocumentWithoutUsingLambda() {
+        LOGGER.log(Level.INFO, "Document::Document(Document d): testing with null document");
+        Document d = null;
+        Executable executable = new Executable() {
+            @Override
+            public void execute() {
+                Document copy = new Document(d);
+            }
+        };
+        assertThrows(Exception.class, executable);
         LOGGER.log(Level.INFO, "The NullPointerException has been thrown");
     }
 

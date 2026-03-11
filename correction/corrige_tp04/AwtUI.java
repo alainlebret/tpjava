@@ -81,7 +81,8 @@ public class AwtUI extends Frame implements WindowListener, ActionListener {
     }
 
     public void windowClosing(WindowEvent evt) {
-        System.exit(0);
+        setVisible(false);
+        dispose();
     }
 
     public void windowIconified(WindowEvent evt) {

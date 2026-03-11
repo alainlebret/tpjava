@@ -21,6 +21,8 @@
  */
 package tp02.exo1;
 
+import java.util.Objects;
+
 /**
  * A generic document with a number and a title.
  *
@@ -45,6 +47,9 @@ public class Document {
      * @param title  The title of the document.
      */
     public Document(int number, String title) {
+        if (number <= 0) {
+            throw new IllegalArgumentException("Number must be strictly positive");
+        }
         this.number = number;
         this.title = title;
     }
@@ -91,7 +96,7 @@ public class Document {
             return false;
         }
         Document d = (Document) o;
-        return number == d.number && title.equals(d.title);
+        return number == d.number && Objects.equals(title, d.title);
     }
 
     @Override
@@ -102,13 +107,18 @@ public class Document {
         return hashcode;
     }
 
+    public int compareTo(Document d) {
+        return number - d.number;
+    }
+
     /**
-     * Returns the string representation of this document.
-     * The string has the following format: "[XXXXXX]|title",
-     * where XXXXXX is the number of the document. Each of the
-     * capital letters represents a single decimal digit.
-     * If the number of this document is too small to fill up
-     * its field, the field is padded with leading zeros.
+     * Returns the string representation of this document. The returned
+     * string has the following format:
+     * {@code "[XXXXXX]|title"}, where {@code XXXXXX} is the number of the
+     * document.
+     * Each of the capital letters represents a single decimal digit.
+     * If the number of this document is too small to fill up its field,
+     * the field is padded with leading zeros.
      */
     @Override
     public String toString() {

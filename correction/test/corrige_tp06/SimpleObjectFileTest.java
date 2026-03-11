@@ -31,7 +31,7 @@ import java.io.EOFException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.Assert.assertThrows;
 
 /**
  * A simple test of the {@code TextFile} class

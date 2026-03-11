@@ -39,6 +39,10 @@ public class Calculator {
      * The current mathematical operation used by the calculator.
      */
     private MathematicalOperation operation_;
+    /**
+     * Last user-facing error message.
+     */
+    private String lastErrorMessage_;
 
     /**
      * Creates a new calculator with a default mathematical operation (an
@@ -46,6 +50,7 @@ public class Calculator {
      */
     public Calculator() {
         operation_ = new MathematicalOperation();
+        lastErrorMessage_ = "";
     }
 
     /**
@@ -57,9 +62,19 @@ public class Calculator {
     public void solve(String operation) {
         try {
             operation_.solve(operation);
+            if ("Opération invalide".equals(operation_.toString())) {
+                lastErrorMessage_ = "Opération invalide : format non reconnu.";
+                throw new CalculatorException(lastErrorMessage_);
+            }
+            lastErrorMessage_ = "";
         } catch (OperationException e) {
-            e.printStackTrace();
+            lastErrorMessage_ = "Opération invalide : " + e.getMessage();
+            throw new CalculatorException(lastErrorMessage_);
         }
+    }
+
+    public String getLastErrorMessage() {
+        return lastErrorMessage_;
     }
 
     /**

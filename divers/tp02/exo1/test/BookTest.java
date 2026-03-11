@@ -45,6 +45,7 @@ class BookTest {
     List<Integer> numbers;
     List<String> titles;
     List<String> authors;
+    List<Integer> numbersOfPages;
 
     @BeforeEach
     void setUp() {
@@ -58,8 +59,11 @@ class BookTest {
         authors = new ArrayList<>(Arrays.asList("Jean Saigne", "Paul Tron", "Jean Saigne",
                 "Jacques Cepte", "Jacques Adi", "Jeanne Aimare",
                 "Jean Saigne", "Mel Ange", "Jeanne Aimare", "Jeanne Aimare", "Paul Tron"));
+        numbersOfPages = new ArrayList<>(Arrays.asList(250, 355, 200, 110, 140,
+                1065, 654, 534, 531, 321, 70));
         for (int i = 0; i < numbers.size(); i++) {
-            books.add(new Book(numbers.get(i), titles.get(i), authors.get(i)));
+            books.add(new Book(numbers.get(i), titles.get(i), authors.get(i),
+                    numbersOfPages.get(i)));
         }
         LOGGER.log(Level.INFO, "SetUp has passed");
     }

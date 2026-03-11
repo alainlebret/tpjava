@@ -21,9 +21,9 @@
  */
 package tp02.exo1.test;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import tp02.exo1.Book;
 import tp02.exo1.Document;
 import tp02.exo1.DocumentException;
@@ -35,9 +35,12 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 
 /*
- * Test of the class Library using JUnit 5.
+ * Test of the Library class using JUnit 5.
  * See: https://howtodoinjava.com/junit5
  */
 class LibraryTest {
@@ -48,6 +51,7 @@ class LibraryTest {
     List<Integer> numbers;
     List<String> titles;
     List<String> authors;
+    List<Integer> numbersOfPages;
 
     @BeforeEach
     void setUp() {
@@ -58,10 +62,13 @@ class LibraryTest {
                 "FAQ du langage C", "Réglement intérieur", "Mémento d'algèbre", "La règle de 3", "Charte visuelle"));
         authors = new ArrayList<>(Arrays.asList("Jean Saigne", "Paul Tron", "Jacques Adi", "Jeanne Aimare",
                 "Mel Ange"));
+        numbersOfPages = new ArrayList<>(Arrays.asList(250, 355, 200, 110, 140,
+                1065, 654, 534, 531, 321, 70));
         library = new Library(2 * SIZE);
         try {
             for (int i = 0; i < SIZE; i++) {
-                library.addDocument(new Book(numbers.get(i), titles.get(i), authors.get(i)));
+                library.addDocument(new Book(numbers.get(i), titles.get(i),
+                        authors.get(i), numbersOfPages.get(i)));
             }
             for (int i = 0; i < SIZE; i++) {
                 library.addDocument(new Document(numbers.get(i + SIZE), titles.get(i + SIZE)));
@@ -73,12 +80,30 @@ class LibraryTest {
     }
 
     @Test
-    public void testAddDocumentWithExpectedException() {
-        LOGGER.log(Level.INFO, "Document::addDocument(): testing DocumentException");
-        Assertions.assertThrows(DocumentException.class, () -> {
-            library.addDocument(new Book(numbers.get(10), titles.get(1), authors.get(1)));
+    public void testAddDocumentWithExpectedExceptionUsingLambda() {
+        LOGGER.log(Level.INFO, "Library::addDocument(): testing " +
+                "DocumentException");
+        assertThrows(DocumentException.class, () -> {
+            library.addDocument(new Book(numbers.get(10), titles.get(1),
+                    authors.get(1), numbersOfPages.get(1)));
         });
         LOGGER.log(Level.INFO, "The DocumentException has been thrown");
     }
 
+    @Test
+    public void testAddDocumentWithExpectedExceptionWithoutUsingLambda() {
+        LOGGER.log(Level.INFO, "Library::addDocument(): testing DocumentException");
+        Executable executable = new Executable() {
+            @Override
+            public void execute() throws Throwable {
+                library.addDocument(new Book(numbers.get(10), titles.get(1),
+                        authors.get(1), numbersOfPages.get(1)));
+            }
+        };
+        Exception exception = assertThrows(DocumentException.class, executable);
+        String expectedMessage = "Unable to add a document in the library.";
+        String actualMessage = exception.getMessage();
+        assertTrue(actualMessage.contains(expectedMessage));
+        LOGGER.log(Level.INFO, "The DocumentException has been thrown");
+    }
 }

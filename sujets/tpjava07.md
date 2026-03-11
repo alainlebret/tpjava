@@ -16,7 +16,7 @@ Tester les classes `UdpSender` et `UdpReceiver` sur deux machines distinctes con
 
 **2\. Amélioration de la Calculette (7)**
 
-On se propose de reprendre la calculette du TP précédent pour déporter le calcul sur une machine distante. Ainsi, `SwingCalculator` est désassociée de `BackupCalculator` et se voit composée des  classes `UdpSender` et `UdpReceiver` comme le montre le diagramme de classes suivant :
+On se propose de reprendre la calculette du TP précédent pour déporter le calcul sur une machine distante. Ainsi, `SwingCalculator` est désassociée de `BackupCalculator` et se voit composée des classes `UdpSender` et `UdpReceiver` comme le montre le diagramme de classes suivant :
 
 ![Diagramme de classes 1](tp07/classes1.png)
 
@@ -25,11 +25,25 @@ De la même manière, `BackupCalculator` se voit composée des classes `UdpSende
 ![Diagramme de classes 2](tp07/classes2.png)
 
 ### Conditions
-*   JDK 1.8
-*   2 machines connectées en réseau TCP/IP
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
+- JDK 1.8
+- 2 machines connectées en réseau TCP/IP
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : message UDP terminé par `@`, hôte et port valides.
+- Sorties attendues : message reçu sans le marqueur de fin.
+- Cas limites : destinataire inconnu, trame sans `@`, message trop long.
+- Comportement en cas d'erreur : message explicite et retour sûr (chaîne vide).
+
+### Jeux de tests minimaux obligatoires
+- Envoi/réception d'un message simple sur localhost.
+- Message sans `@` -> erreur contrôlée.
+- Message > taille maximale autorisée -> rejet.
+
+### Squelette minimal officiel
+- Classes minimales fournies : `UdpSender`, `UdpReceiver`.

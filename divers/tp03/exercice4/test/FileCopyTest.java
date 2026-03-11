@@ -44,7 +44,7 @@ public class FileCopyTest {
 
     static final String BASENAME = "divers/tp03/exercice4/ressources";
     String sourceFilename = BASENAME + "/test.txt";
-    String destFilename = BASENAME + "/test.cpy.txt";
+    String destFilename = BASENAME + "/test.txt.copied";
     FileCopy fc = new FileCopy(sourceFilename, destFilename);
 
     @BeforeEach

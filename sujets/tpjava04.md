@@ -27,10 +27,24 @@ Le diagramme de classes correspondant respectera la forme suivante :
 Facultatif : améliorer l'ergonomie de l'interface graphique ainsi que sa structure, en déléguant par exemple la gestion des événements à une autre classe.
 
 ### Conditions
-*   JDK 1.8
-*   Système d'exploitation Linux, Mac OS X ou Ms-Windows
-*   L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
+- JDK 1.8
+- Système d'exploitation Linux, Mac OS X ou Ms-Windows
+- L'outil de modélisation/génération de code : [ArgoUML](http://argouml-fr.tigris.org/)
 
 ### Critères d'évaluation
-*   Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
-*   Autonomie
+- Qualité et organisation des documents rendus (codes sources, fichier LISEZMOI, etc.)
+- Autonomie
+
+### Spécification testable
+- Entrées attendues : saisie utilisateur dans un champ texte AWT.
+- Sorties attendues : zone de résultats mise à jour après validation.
+- Cas limites : fermeture fenêtre, saisie invalide.
+- Comportement en cas d'erreur : fermeture propre via `dispose()`, pas d'arrêt brutal.
+
+### Jeux de tests minimaux obligatoires
+- Saisie `1+2` puis validation -> résultat affiché.
+- Saisie invalide -> message d'erreur affiché.
+- Fermeture fenêtre -> ressources libérées proprement.
+
+### Squelette minimal officiel
+- Classes minimales fournies : `AwtUI` + `Calculator` (modèle inchangé).

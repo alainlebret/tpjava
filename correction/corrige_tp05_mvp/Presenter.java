@@ -42,7 +42,7 @@ public class Presenter implements ViewListener {
 
     @Override
     public void onTextFieldActionPerformed() {
-        // Update the model (ie. the state of the application)
+        // Update the model (i.e. the state of the application)
         calculator_.solve(view_.getOperationTextField().getText());
         // Update the view
         view_.getResultsTextArea().setText("");

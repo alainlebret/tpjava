@@ -77,7 +77,7 @@ class Service {
             try {
                 socket_.close();
             } catch (IOException e) {
-                e.printStackTrace();
+                TcpServer.LOGGER.log(Level.WARNING, "Service - Fermeture socket impossible");
             }
         }
     }
@@ -120,11 +120,17 @@ class Service {
      */
     public void terminate() {
         try {
-            socket_.close();
-            input_.close();
-            output_.close();
+            if (input_ != null) {
+                input_.close();
+            }
+            if (output_ != null) {
+                output_.close();
+            }
+            if (socket_ != null && !socket_.isClosed()) {
+                socket_.close();
+            }
         } catch (IOException e) {
-            e.printStackTrace();
+            TcpServer.LOGGER.log(Level.WARNING, "Service - Erreur lors de la fermeture");
         }
         TcpServer.LOGGER.log(Level.INFO, "Service terminé");
     }

@@ -21,6 +21,9 @@
  */
 package tp02.exo1;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * A library that contains various types of documents (documents, books, etc.).
  */
@@ -29,10 +32,12 @@ public class Library {
      * The maximum number of documents in the library.
      */
     private final int capacity;
+
     /**
      * The current number of documents in the library.
      */
     private int nbDocuments;
+
     /**
      * The documents of the library.
      */
@@ -90,6 +95,66 @@ public class Library {
         } else {
             throw new DocumentException("Unable to add a document in the library.");
         }
+    }
+
+    /**
+     * Searches for all documents in the library whose title contains the
+     * given keyword.
+     *
+     * @param keyword The keyword to search for in the titles.
+     * @return An array of documents whose title contains the keyword.
+     */
+    public Document[] searchByTitle(String keyword) {
+        List<Document> matchingDocuments = new ArrayList<>();
+        for (Document document : documents) {
+            if (document.getTitle().equalsIgnoreCase(keyword)) {
+                matchingDocuments.add(document);
+            }
+        }
+        return matchingDocuments.toArray(new Document[0]);
+    }
+
+    /**
+     * Searches for all books in the library whose author's name contains the
+     * given keyword.
+     *
+     * @param keyword The keyword to search for in the authors' names.
+     * @return An array of books whose author's name contains the keyword.
+     */
+    public Document[] searchByAuthor(String keyword) {
+        List<Document> foundDocuments = new ArrayList<>();
+        for (int i = 0; i < nbDocuments; i++) {
+            if (documents[i] instanceof Book) {
+                Book book = (Book) documents[i];
+                if (book.getAuthor().equals(keyword)) {
+                    foundDocuments.add(book);
+                }
+            }
+        }
+        return foundDocuments.toArray(new Document[foundDocuments.size()]);
+    }
+
+    /**
+     * Removes the document with the given number from the library.
+     *
+     * @param number The number of the document to remove.
+     * @throws DocumentException Exception thrown when the document is not found.
+     */
+    public void removeDocument(int number) throws DocumentException {
+        int indexToRemove = -1;
+        for (int i = 0; i < nbDocuments; i++) {
+            if (documents[i].getNumber() == number) {
+                indexToRemove = i;
+                break;
+            }
+        }
+        if (indexToRemove == -1) {
+            throw new DocumentException("Document not found in the library.");
+        }
+        for (int i = indexToRemove; i < nbDocuments - 1; i++) {
+            documents[i] = documents[i + 1];
+        }
+        nbDocuments--;
     }
 
     @Override
